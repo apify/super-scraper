@@ -1,0 +1,59 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "inputtedUrl": {
+                "type": ["string", "null"],
+                "description": "Path and query string of the API request, as received by the Standby server."
+            },
+            "parsedInputtedParams": {
+                "type": ["object", "null"],
+                "description": "Query parameters of the API request, parsed and mapped to their ScrapingBee equivalents."
+            },
+            "result": {
+                "type": ["string", "object", "array", "null"],
+                "description": "What was returned to the caller: page HTML, a base64 PNG screenshot, the extract_rules result, the full JSON response when json_response=true, or an error object for a failed request."
+            },
+            "errors": {
+                "type": ["array", "null"],
+                "description": "Errors from failed attempts before this response.",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "attempt": { "type": ["integer", "null"] },
+                        "errorMessage": { "type": ["string", "null"] }
+                    }
+                }
+            },
+            "measures": {
+                "type": ["array", "null"],
+                "description": "Processing timeline of the request, in milliseconds relative to the first event.",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "event": { "type": ["string", "null"] },
+                        "time": { "type": ["number", "null"] }
+                    }
+                }
+            }
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": ["inputtedUrl", "errors", "measures"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "inputtedUrl": { "label": "Request", "format": "text" },
+                    "errors": { "label": "Errors", "format": "array" },
+                    "measures": { "label": "Timeline", "format": "array" }
+                }
+            }
+        }
+    }
+}
